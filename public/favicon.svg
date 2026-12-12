@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><rect width="200" height="200" fill="url('#gradient')"></rect><defs><linearGradient id="gradient" gradientTransform="rotate(45 0.5 0.5)"><stop offset="0%" stop-color="#0a0a0a"></stop><stop offset="100%" stop-color="#111827"></stop></linearGradient></defs><g><g fill="#60a5fa" transform="matrix(11.534065934065934,0,0,11.534065934065934,21.39393663203323,182.00658519765832)" stroke="#ffffff" stroke-width="0.2"><path d="M9.98 0L9.15-2.66L4.45-2.66L3.63 0L-0.03 0L5.19-14.22L8.41-14.22L13.66 0L9.98 0ZM6.80-10.23L5.27-5.30L8.33-5.30L6.80-10.23Z"></path></g></g><style>@media (prefers-color-scheme: light) { :root { filter: none; } }
-@media (prefers-color-scheme: dark) { :root { filter: none; } }
-</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Aashutosh Bairagi</title>
+  <rect width="32" height="32" rx="6" fill="#101110"/>
+  <path fill="#f5f3eb" fill-rule="evenodd" d="
+    M2 24 8 8h3l6 16h-3.6l-1.2-3.6H6.8L5.6 24Z
+    M7.8 17.5h3.4L9.5 12.4Z
+    M18 8h5.4c5.3 0 6.4 5.5 3.2 7.5 3.9 1.9 2.4 8.5-3 8.5H18Z
+    M21 11v3.4h2.1c3 0 3-3.4 0-3.4Z
+    M21 17.2V21h2.4c3.2 0 3.2-3.8 0-3.8Z"/>
+  <circle cx="28" cy="25" r="2.3" fill="#a5e4c5"/>
+</svg>
