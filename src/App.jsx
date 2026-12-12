@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { Button } from "./components/ui/Button";
+import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Search,
   X,
-  Command,
+  Menu,
   Activity,
   Layers,
   Mail,
@@ -18,98 +19,147 @@ import { DATA } from "./data/portfolioData";
 
 // ── Navbar ─────────────────────────────────────────────────────
 function Navbar({ route, setRoute, onCmd }) {
-  const [scrolled, setScrolled] = useState(false);
-
+  const reduceMotion = useReducedMotion();
+  const [menu, toggle] = useState(false);
+  const [active, setActive] = useState("");
+  const links = {
+    projects: "Work",
+    skills: "Stack",
+    journey: "Journey",
+    recognition: "Recognition",
+    contact: "Contact",
+  };
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+    const close = (e) => {
+      if (e.key === "Escape" || ((e.ctrlKey || e.metaKey) && e.key === "k"))
+        toggle(false);
+    };
+    const update = () => {
+      const sections = document.querySelectorAll(
+        "#projects,#skills,#journey,#recognition,#contact",
+      );
+      setActive(
+        Array.from(sections)
+          .filter(
+            (el) =>
+              el.getBoundingClientRect().top < innerHeight * 0.35 ||
+              (el.id === "contact" &&
+                el.getBoundingClientRect().bottom <= innerHeight + 1),
+          )
+          .pop()?.id,
+      );
+    };
+    update();
+    window.addEventListener("keydown", close);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", close);
+      window.removeEventListener("scroll", update);
+    };
+  }, [route]);
+  function go(page) {
+    toggle(false);
+    setRoute(page);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   return (
-    <nav
-      className={`
-      fixed top-0 w-full z-50 transition-all duration-300
-      ${
-        scrolled
-          ? "bg-[#080a13]/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_30px_rgba(0,0,0,.12)]"
-          : "bg-transparent border-b border-transparent"
-      }
-    `}
+    <motion.nav
+      layoutRoot
+      className="fixed top-0 w-full z-50"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
+      }}
     >
-      <div className="max-w-7xl mx-auto px-6 h-[4.5rem] flex items-center justify-between">
-        {/* Logo */}
+      <div className="shell flex items-center justify-between h-[72px]">
         <button
-          onClick={() => {
-            setRoute("home");
-            window.scrollTo(0, 0);
-          }}
-          className="font-bold text-white flex items-center gap-2.5 hover:opacity-80 transition-opacity"
+          aria-label="Aashutosh Bairagi home"
+          onClick={() => go("home")}
+          className="flex items-center h-11"
         >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#a581ff] to-[#528cf4] flex items-center justify-center shadow-[0_8px_20px_rgba(117,110,255,0.38)]">
-            <span className="text-white text-xs font-black leading-none">
-              A
-            </span>
-          </div>
-          <span className="tracking-tight">Aashutosh</span>
-          <span className="text-[#3b82f6e6] hidden sm:inline">Bairagi</span>
+          <svg
+            width="50"
+            height="32"
+            viewBox="0 0 50 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 28L14 4h2l10 24M7 20h12M28 27V5h6c9 0 9 11 0 11h-6 7c9 0 9 11 0 11h-9"
+              stroke="currentColor"
+              strokeWidth="4"
+            />
+            <circle cx="47" cy="26" r="2.5" fill="var(--accent)" />
+          </svg>
         </button>
-
-        {/* Center nav (home only) */}
-        <div className="hidden md:flex items-center gap-1">
-          {route === "home" &&
-            [
-              { href: "#projects", label: "Work" },
-              { href: "#skills", label: "Stack" },
-              { href: "#journey", label: "Journey" },
-              { href: "#recognition", label: "Recognition" },
-              { href: "#contact", label: "Contact" },
-            ].map((link) => (
+        {route === "home" && (
+          <button
+            className="lg:hidden order-last p-2 ml-2"
+            aria-label="Navigation menu"
+            aria-expanded={menu}
+            onClick={() => toggle(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+        )}
+        {route === "home" && (
+          <div
+            className={
+              menu
+                ? "absolute top-full inset-x-0 bg-[var(--paper)] border-b border-white/15 px-[5%] pb-4 grid lg:static lg:flex lg:p-0 lg:border-none"
+                : "hidden lg:flex"
+            }
+          >
+            {Object.entries(links).map(([id, label]) => (
               <a
-                key={link.href}
-                href={link.href}
-                className="px-3 py-1.5 text-sm text-[#b9b9ff] hover:text-white transition-colors rounded-lg hover:bg-white/[0.06]"
+                key={id}
+                href={"#" + id}
+                aria-current={active === id ? "location" : undefined}
+                onClick={() => toggle(false)}
               >
-                {link.label}
+                {label}
+                {active === id && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-1 hidden h-px bg-current lg:block"
+                    layoutId={reduceMotion ? undefined : "active-section"}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  />
+                )}
               </a>
             ))}
-        </div>
-
-        {/* Right actions */}
-        <div className="flex items-center gap-2">
+          </div>
+        )}
+        <div className="flex items-center gap-3 ml-auto lg:ml-0">
           <button
-            onClick={onCmd}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.09] hover:border-white/[0.2] transition-all text-[#b9b9ff] hover:text-white text-xs font-mono-custom"
-          >
-            <Command className="w-3 h-3" />
-            <span className="hidden sm:inline">⌘K</span>
-          </button>
-
-          <button
+            aria-label="Search portfolio"
             onClick={() => {
-              setRoute("contact");
-              window.scrollTo(0, 0);
+              toggle(false);
+              onCmd();
             }}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#8069f1] to-[#4e92ed] text-white text-sm font-semibold transition-all shadow-[0_8px_20px_rgba(104,111,240,.3)] hover:-translate-y-0.5 active:scale-95"
+            className="meta flex items-center gap-2 p-2"
           >
-            Hire me
+            <Search size={17} />
+            <kbd className="hidden sm:block">⌘ K</kbd>
           </button>
+          <Button variant="secondary" size="sm" onClick={() => go("contact")}>
+            Hire me <ArrowUpRight size={16} />
+          </Button>
         </div>
       </div>
-    </nav>
+    </motion.nav>
   );
 }
-
 // ── Command Palette ─────────────────────────────────────────────
 function CommandPalette({ open, onClose, setRoute }) {
   const [query, setQuery] = useState("");
+  const reduceMotion = useReducedMotion();
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
+    const dialog = inputRef.current.closest("dialog");
+    dialog.showModal();
+    inputRef.current.focus();
+    return () => dialog.close();
   }, [open]);
 
   const allItems = [
@@ -121,7 +171,7 @@ function CommandPalette({ open, onClose, setRoute }) {
           icon: <Activity className="w-4 h-4" />,
           action: () => {
             setRoute("home");
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: "instant" });
           },
         },
         {
@@ -129,7 +179,7 @@ function CommandPalette({ open, onClose, setRoute }) {
           icon: <Mail className="w-4 h-4" />,
           action: () => {
             setRoute("contact");
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: "instant" });
           },
         },
       ],
@@ -142,9 +192,8 @@ function CommandPalette({ open, onClose, setRoute }) {
         icon: <Layers className="w-4 h-4" />,
         action: () => {
           setRoute(p.id);
-          window.scrollTo(0, 0);
+          window.scrollTo({ top: 0, behavior: "instant" });
         },
-        accentColor: p.accentColor,
       })),
     },
     {
@@ -159,7 +208,7 @@ function CommandPalette({ open, onClose, setRoute }) {
               () =>
                 document
                   .getElementById("skills")
-                  ?.scrollIntoView({ behavior: "smooth" }),
+                  ?.scrollIntoView({ behavior: "auto" }),
               100,
             );
           },
@@ -173,7 +222,7 @@ function CommandPalette({ open, onClose, setRoute }) {
               () =>
                 document
                   .getElementById("journey")
-                  ?.scrollIntoView({ behavior: "smooth" }),
+                  ?.scrollIntoView({ behavior: "auto" }),
               100,
             );
           },
@@ -187,7 +236,7 @@ function CommandPalette({ open, onClose, setRoute }) {
               () =>
                 document
                   .getElementById("more-builds")
-                  ?.scrollIntoView({ behavior: "smooth" }),
+                  ?.scrollIntoView({ behavior: "auto" }),
               100,
             );
           },
@@ -201,7 +250,7 @@ function CommandPalette({ open, onClose, setRoute }) {
               () =>
                 document
                   .getElementById("recognition")
-                  ?.scrollIntoView({ behavior: "smooth" }),
+                  ?.scrollIntoView({ behavior: "auto" }),
               100,
             );
           },
@@ -229,13 +278,18 @@ function CommandPalette({ open, onClose, setRoute }) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[12vh] px-4">
+    <dialog
+      aria-label="Search portfolio"
+      className="fixed inset-0 m-0 w-full h-full max-h-none max-w-none bg-transparent flex items-start justify-center pt-[12vh] px-4"
+    >
       {/* Backdrop */}
       <motion.div
+        transition={{ duration: reduceMotion ? 0 : 0.15 }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="absolute inset-0 bg-[#080a13]/75 backdrop-blur-sm"
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#101110]/75 backdrop-blur-sm"
         onClick={onClose}
       />
 
@@ -244,24 +298,26 @@ function CommandPalette({ open, onClose, setRoute }) {
         initial={{ opacity: 0, scale: 0.97, y: -8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: -8 }}
-        transition={{ duration: 0.15 }}
-        className="relative w-full max-w-lg bg-[#121523]/95 border border-white/[0.09] rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl"
+        transition={{ duration: reduceMotion ? 0 : 0.15 }}
+        className="relative w-full max-w-lg bg-[#191b1a]/95 border border-white/[0.09] rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl"
       >
         {/* Search input */}
-        <div className="flex items-center px-4 py-3.5 bg-[#182039]/35 border-b border-white/[0.09]">
-          <Search className="w-4 h-4 text-[#7180a5] mr-3 flex-shrink-0" />
+        <div className="flex items-center px-4 py-3.5 bg-[#303330]/35 border-b border-white/[0.09]">
+          <Search className="w-4 h-4 text-[#babeb9] mr-3 flex-shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search portfolio..."
-            className="flex-1 bg-transparent text-white text-sm outline-none placeholder:text-[#7180a5] font-mono-custom"
+            aria-label="Search portfolio"
+            className="min-w-0 flex-1 bg-transparent text-white text-sm outline-none placeholder:text-[#babeb9] font-mono-custom"
             onKeyDown={(e) => e.key === "Escape" && onClose()}
           />
           <button
+            aria-label="Close search"
             onClick={onClose}
-            className="text-[#7180a5] hover:text-white p-1 transition-colors"
+            className="text-[#babeb9] hover:text-white p-1 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -271,32 +327,21 @@ function CommandPalette({ open, onClose, setRoute }) {
         <div className="p-2 max-h-[60vh] overflow-y-auto">
           {filtered.map((group) => (
             <div key={group.group} className="mb-2">
-              <div className="px-3 py-1.5 text-[10px] font-mono-custom uppercase tracking-widest text-[#7180a5]">
+              <div className="px-3 py-1.5 text-[10px] font-mono-custom uppercase tracking-widest text-[#babeb9]">
                 {group.group}
               </div>
               {group.items.map((item) => (
                 <button
                   key={item.label}
                   onClick={() => handleItemClick(item.action)}
-                  className="w-full text-left px-3 py-2.5 rounded-lg text-[#aeb8d3] hover:bg-[#3b4a78]/25 hover:text-white transition-all duration-150 flex items-center gap-3 group"
+                  className="w-full text-left px-3 py-2.5 rounded-lg text-[#babeb9] hover:bg-[#646964]/25 hover:text-white transition-all duration-150 flex items-center gap-3 group"
                 >
-                  <span className="text-[#7180a5] group-hover:text-[#b9c8ff] transition-colors">
+                  <span className="text-[#babeb9] group-hover:text-[#babeb9] transition-colors">
                     {item.icon}
                   </span>
                   <span className="flex-1 text-sm">{item.label}</span>
                   {item.sub && (
-                    <span
-                      className="text-[10px] font-mono-custom px-2 py-0.5 rounded-full border opacity-0 group-hover:opacity-100 transition-opacity"
-                      style={
-                        item.accentColor
-                          ? {
-                              color: item.accentColor,
-                              borderColor: `${item.accentColor}30`,
-                              backgroundColor: `${item.accentColor}08`,
-                            }
-                          : { color: "#94a3c7", borderColor: "#39415c" }
-                      }
-                    >
+                    <span className="text-[10px] font-mono-custom px-2 py-0.5 rounded-full border opacity-0 group-hover:opacity-100 transition-opacity">
                       {item.sub}
                     </span>
                   )}
@@ -307,32 +352,28 @@ function CommandPalette({ open, onClose, setRoute }) {
           ))}
 
           {filtered.every((g) => g.items.length === 0) && (
-            <div className="py-8 text-center text-[#7180a5] text-sm font-mono-custom">
+            <div className="py-8 text-center text-[#babeb9] text-sm font-mono-custom">
               No results for "{query}"
             </div>
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-[#0e1120]/45 border-t border-white/[0.09] flex items-center gap-4 text-[10px] font-mono-custom text-[#7180a5]">
+        <div className="px-4 py-2.5 bg-[#101110]/45 border-t border-white/[0.09] flex items-center gap-4 text-[10px] font-mono-custom text-[#babeb9]">
           <span className="flex items-center gap-1">
-            <kbd className="bg-[#182039] border border-white/[0.09] px-1.5 py-0.5 rounded text-[9px] text-[#b9c8ff]">
+            <kbd className="bg-[#303330] border border-white/[0.09] px-1.5 py-0.5 rounded text-[9px] text-[#babeb9]">
               ↵
             </kbd>{" "}
             select
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="bg-[#182039] border border-white/[0.09] px-1.5 py-0.5 rounded text-[9px] text-[#b9c8ff]">
+            <kbd className="bg-[#303330] border border-white/[0.09] px-1.5 py-0.5 rounded text-[9px] text-[#babeb9]">
               esc
             </kbd>{" "}
             close
           </span>
-          <span className="ml-auto flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] animate-pulse" />
-            cmd_palette v1.0
-          </span>
         </div>
       </motion.div>
-    </div>
+    </dialog>
   );
 }
 
@@ -364,14 +405,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen aurora-page font-sans text-white selection:bg-[#8f72ff]/30 selection:text-white">
+    <div className="min-h-screen">
       <Navbar
         route={route}
         setRoute={setRoute}
         onCmd={() => setCmdOpen(true)}
       />
 
-      <AnimatePresence mode="wait">{renderRoute()}</AnimatePresence>
+      {renderRoute()}
 
       <AnimatePresence>
         {cmdOpen && (

@@ -123,11 +123,11 @@ export const DATA = {
       title: "ARC-AI",
       accentColor: "#8B5CF6",
       shortDesc: "A streaming AI agent runtime with multi-step tool execution, conversational voice, live vision, and retrieval-based memory.",
-      image: "/images/Pasted image.png",
+      image: "/images/arc.png",
       tags: ["AI Agent", "RAG", "Groq", "Gemini", "Pinecone", "Socket.IO"],
       links: { demo: "https://arc-ai-project.vercel.app/", github: "https://github.com/Aashutosh31/arc-ai-project" },
       metrics: { time: "8 Months", complexity: "Extreme", status: "v1.0.0", architecture: "Event-Driven", loc: "22,000+", endpoints: "30+", collections: "8+" },
-      video: "/videos/arc-ai-v13.mp4",
+      video: "/videos/finalcut-arcai.mp4",
       overview: "ARC-AI is an AI workspace built around progressive streaming, multi-step tool execution, conversational voice, live vision, and retrieval-based memory — with a provider-agnostic model router.",
       problem: "Standard LLM wrappers lose context quickly and cannot execute background tasks. They lack the architecture to isolate different engineering workflows, leading to context contamination and 'stale' memory.",
       solution: "Built a provider-agnostic runtime with a capability-aware router across Groq and Gemini. Implemented Pinecone-backed retrieval memory and a WorkspaceRuntimeManager that isolates conversation state, semantic indexing, and tool execution.",
@@ -207,6 +207,20 @@ export const DATA = {
       meta: "SIH26093"
     }
   ],
+  desktopTools: {
+    dotfiles: {
+      title: "Arch Linux dotfiles",
+      desc: "I keep my daily Omarchy setup under version control, from Hyprland configuration to shell settings and Aether theming.",
+      href: "https://github.com/Aashutosh31/dotfiles"
+    },
+    plugins: [
+      { title: "Omarchy Guard", desc: "Monitor local AI agents, system events and hardware health.", href: "https://github.com/Aashutosh31/omarchy-guard" },
+      { title: "Review Cleaner", desc: "Inspect file paths and sizes before clearing caches, logs or trash.", href: "https://github.com/Aashutosh31/omarchy-review-cleaner" },
+      { title: "Task Coach", desc: "Set priorities, schedule reminders and snooze tasks locally.", href: "https://github.com/Aashutosh31/omarchy-task-coach" },
+      { title: "Media Deck", desc: "See what’s playing and control MPRIS media players from the bar.", href: "https://github.com/Aashutosh31/omarchy-media-deck" },
+      { title: "Chess Bot", desc: "Play either side against a local chess engine with adjustable difficulty.", href: "https://github.com/Aashutosh31/omarchy-chess" }
+    ]
+  },
   recognition: [
     {
       id: "xerj",
