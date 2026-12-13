@@ -65,19 +65,6 @@ export function CaseStudy({ project, setRoute }) {
               </span>
             </button>
           )}
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-5 py-8">
-            {Object.entries({
-              time: "Dev time",
-              loc: "Est. LOC",
-              endpoints: "Endpoints",
-              collections: "Collections",
-            }).map(([key, label]) => (
-              <div key={key}>
-                <dt className="meta">{label}</dt>
-                <dd className="text-xl text-white">{metrics[key]}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
         {["overview", "problem", "solution"].map((key) => (
           <Section key={key} className="split">

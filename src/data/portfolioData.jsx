@@ -4,10 +4,10 @@ import { Zap, Activity, Layers, Wrench, Server, Cpu, Database } from 'lucide-rea
 export const DATA = {
   personal: {
     name: "Aashutosh Bairagi",
-    role: "Software Engineer & AI Builder",
+    role: "Computer Science Student",
     headline: "Building AI Systems &\nFull Stack Products.",
-    subhead: "Computer science student building real-time products, AI systems, and privacy-first tools — from architecture to production.",
-    about: "I'm a computer science student who learns by shipping. I build full-stack products and spend most of my time on the difficult parts — real-time synchronization, AI streaming and memory, and the engineering decisions that keep a system reliable under load and failure. Lately I've been shipping across the stack: a real-time social platform, an autonomous AI runtime, a local-first Flutter app, a role-based attendance system, and a privacy-first browser extension. I run Arch Linux, live in the terminal, and care about systems that hold up after the demo.",
+    subhead: "I build real-time web apps, AI tools, and open-source Linux utilities.",
+    about: "I'm a third-year computer science student. I use my projects to understand what happens when a connection drops, an AI response is interrupted, or a user needs to review an action before it runs. WebChat, ARC-AI, and Review Cleaner are three examples. I’m also practicing data structures and algorithms in C++.",
     quickFacts: {
       location: "Ratlam, India",
       degree: "B.Tech Computer Science (3rd Year)",
@@ -30,12 +30,6 @@ export const DATA = {
     exploring: ["Autonomous AI Agents", "Browser Extensions", "Local-First Apps"],
     focus: "Real-time systems, AI agents, and privacy-first product engineering."
   },
-  stats: [
-    { label: "Projects Shipped", value: "6+", suffix: "" },
-    { label: "Lines of Code", value: "40,000+", suffix: "" },
-    { label: "API Endpoints", value: "75+", suffix: "" },
-    { label: "Uptime", value: "99.2", suffix: "%" },
-  ],
   principles: [
     { title: "Build first, optimize later", icon: <Zap className="w-5 h-5"/>, desc: "Momentum is critical. Ship the core functionality, profile the bottlenecks, then optimize."},
     { title: "Solve real problems", icon: <Activity className="w-5 h-5"/>, desc: "Technology is just a tool. The goal is always to deliver tangible value and smooth user experiences." },
@@ -49,7 +43,7 @@ export const DATA = {
     { title: "Taming the AI Context Window", date: "Engineering Log", readTime: "AI Systems", desc: "Naive LLM wrappers fail at scale. Building ARC-AI required a dedicated retrieval pipeline with Pinecone to separate working context from long-term memory.", tag: "AI", href: "https://dev.to/aashutosh_bairagi_31" }
   ],
   roadmap: [
-    { topic: "System Design", target: "Advanced", current: "Intermediate", progress: 55, reason: "To architect systems capable of handling millions of concurrent users." },
+    { topic: "System Design", target: "Advanced", current: "Intermediate", progress: 55, reason: "To get better at choosing trade-offs around latency, storage, and failure recovery." },
     { topic: "Docker & CI/CD", target: "Proficient", current: "Beginner", progress: 20, reason: "To standardize deployment pipelines and containerize distributed services." },
     { topic: "Cybersecurity", target: "Intermediate", current: "Beginner", progress: 15, reason: "To build robust applications that protect user data from Day 1." },
     { topic: "Git and GitHub", target: "Advanced", current: "Intermediate", progress: 60, reason: "To manage version control and collaborate effectively with other developers." }
@@ -62,7 +56,7 @@ export const DATA = {
     { date: "Jul 2026", title: "AttendTrack", type: "Release", desc: "Built a role-based attendance platform with separate admin, HOD, faculty, coordinator, and student dashboards, plus face-recognition check-in.", color: "blue" },
     { date: "July 2026", title: "ARC-AI v1.0.0 Release", type: "Release", desc: "Released the first stable version of ARC-AI with multi-workspace isolation, RAG memory, and live web research capabilities.", color: "blue" },
     { date: "May 2026", title: "Launched ARC-AI v0.13.0", type: "Release", desc: "Successfully shipped true multi-workspace isolated environments. Complete rewrite of the runtime layer.", color: "blue" },
-    { date: "Apr 2026", title: "WebChat Redis Migration", type: "Architecture", desc: "Moved presence tracking and socket coordination entirely to Redis, reducing server memory load by 40%.", color: "violet" },
+    { date: "Apr 2026", title: "WebChat Redis Migration", type: "Architecture", desc: "Moved shared presence tracking and Socket.IO coordination to Redis.", color: "violet" },
     { date: "Jan 2026", title: "LiveKit WebRTC Integration", type: "Feature", desc: "Bypassed standard server routing to implement Discord-style voice rooms in WebChat.", color: "blue" },
     { date: "Nov 2025", title: "First Pinecone RAG Implementation", type: "Experiment", desc: "Successfully indexed a 50-page PDF and retrieved exact semantic matches using Mistral embeddings.", color: "violet" }
   ],
@@ -77,14 +71,14 @@ export const DATA = {
     { year: "2026", title: "Contributed to XERJ Corpus Hub", desc: "Listed as a contributor on the XERJ Corpus Hub." },
     { year: "2026", title: "Built SIH Intelligence & Sahaay", desc: "Built a hackathon problem-statement analyzer and a voice-first, multilingual triage prototype for Smart India Hackathon." },
     { year: "2026", title: "Shipped Receipts & AttendTrack", desc: "Released a local-first Flutter accountability app and a role-based attendance platform with face-recognition check-in." },
-    { year: "2026", title: "Architected WebChat", desc: "Designed and deployed a distributed monolithic cluster for real-time social networking using Redis and MongoDB." },
+    { year: "2026", title: "Built WebChat", desc: "Built web and Android messaging, with Redis for event delivery and MongoDB for message storage." },
     { year: "2026", title: "ARC-AI v1.0.0 Release", desc: "Planned and executed the roadmap for ARC-AI, including multi-workspace isolation, RAG memory, and live web research capabilities." },
     { year: "2026", title: "Launched ARC-AI v0.13.0", desc: "Evolved a chatbot into a multi-workspace autonomous runtime environment with Pinecone RAG memory." },
-    { year: "2025", title: "Deepened Real-Time & Backend Expertise", desc: "Explored advanced patterns for handling real-time data synchronization and backend service orchestration." },
+    { year: "2025", title: "Explored real-time backends", desc: "Explored advanced patterns for handling real-time data synchronization and backend service orchestration." },
     { year: "2025", title: "Learned Socket.IO and WebSockets", desc: "Understood the fundamentals of real-time communication and implemented WebSocket solutions." },
     { year: "2025", title: "Deployed First Full-Stack App", desc: "Successfully deployed a full-stack application, integrating frontend and backend technologies." },
     { year: "2025", title: "Started Learning Full-Stack Development", desc: "Begun exploring the integration of frontend and backend technologies." },
-    { year: "2024", title: "Learned Git and GitHub", desc: "Mastered version control and collaborative development practices." },
+    { year: "2024", title: "Learned Git and GitHub", desc: "Started using version control and pull requests to track changes." },
     { year: "2024", title: "Built First Personal Website", desc: "Created a simple portfolio site using HTML, CSS, and JavaScript to showcase projects." },
     { year: "2024", title: "Learned HTML, CSS and JavaScript", desc: "Built foundational knowledge of web development technologies." },
     { year: "2024", title: "Started Programming", desc: "Wrote my first lines of C++, learned algorithms, and discovered a passion for software." }
@@ -94,15 +88,15 @@ export const DATA = {
       id: "webchat",
       title: "WebChat",
       accentColor: "#3B82F6",
-      shortDesc: "A real-time social platform with messaging, communities, voice/video, stories, and an embedded AI assistant — built on a distributed cluster.",
+      shortDesc: "A web and Android app for direct messages, community channels, and voice and video rooms.",
       image: "/images/webchat-hero.png",
       tags: ["React", "TypeScript", "Node.js", "Socket.IO", "Redis", "MongoDB", "LiveKit", "Docker"],
       links: { demo: "https://webchat.qzz.io", github: "https://github.com/Aashutosh31/webchat-system-design" },
-      metrics: { time: "6 Months", complexity: "High", status: "Production", architecture: "Distributed Monolith", loc: "15,000+", endpoints: "45+", collections: "12+" },
+      metrics: { status: "Web & Android", architecture: "Real-time messaging" },
       video: "/videos/webchat-demo.mp4",
-      overview: "WebChat is a production-focused social hub that converges low-latency persistent messaging, multi-channel structural communities, voice routing matrices, ephemeral social media loops, and an embedded AI assistant into a unified ecosystem.",
-      problem: "Traditional chat applications either focus solely on text, or require massive overhead to support voice and community features. Building a system that handles 1-to-1 messaging, Discord-style communities, and WebRTC voice rooms simultaneously requires deep architectural planning to prevent state synchronization failures.",
-      solution: "Engineered a distributed monolithic cluster utilizing Redis as a central coordination layer. Implemented LiveKit for WebRTC voice bypassing server bottlenecks, and utilized Socket.IO for low-latency event emission after persistent MongoDB writes to guarantee message durability.",
+      overview: "WebChat brings direct messages, community channels, and voice and video rooms into a web and Android app. Both clients use the same backend.",
+      problem: "The challenge was keeping chat state consistent between clients while messaging and live calls follow different paths.",
+      solution: "MongoDB stores messages before Socket.IO broadcasts them. Redis Pub/Sub relays events across server instances, and LiveKit handles the WebRTC media path.",
       architectureNodes: [
         { id: "client", label: "React Client", tech: "TypeScript, Zustand, Tailwind", icon: <Cpu/>, type: "frontend" },
         { id: "api", label: "Express Backend", tech: "Node.js, REST", icon: <Server/>, type: "backend" },
@@ -114,22 +108,22 @@ export const DATA = {
       challenges: [
         { title: "Real-time State Synchronization", desc: "Ensuring messages were saved before socket emission to prevent phantom messages. Solved by chaining DB writes with Socket.IO acknowledgments." },
         { title: "WebRTC Complexity", desc: "Scaling voice channels. Integrated LiveKit infrastructure to handle multi-party audio transmission, reducing Node.js server load." },
-        { title: "Security Vulnerabilities", desc: "Preventing XSS/CSRF. Implemented strict HttpOnly dual-token rotation and synchronized state tokens for all mutative operations." }
+        { title: "Session handling", desc: "Separated short-lived access tokens from refresh tokens to manage session renewal." }
       ],
-      lessons: "Learned the critical importance of decoupled state stores on the frontend, and how Redis pub/sub is absolutely essential for horizontally scaling WebSocket connections across multiple server instances."
+      lessons: "I learned to separate storing a message from delivering its live event. Redis helps relay the event across instances; MongoDB remains the record of the message."
     },
     {
       id: "arc-ai",
       title: "ARC-AI",
       accentColor: "#8B5CF6",
-      shortDesc: "A streaming AI agent runtime with multi-step tool execution, conversational voice, live vision, and retrieval-based memory.",
+      shortDesc: "A web assistant with streaming replies, tool calls, voice input, and memory scoped to each workspace.",
       image: "/images/arc.png",
       tags: ["AI Agent", "RAG", "Groq", "Gemini", "Pinecone", "Socket.IO"],
       links: { demo: "https://arc-ai-project.vercel.app/", github: "https://github.com/Aashutosh31/arc-ai-project" },
-      metrics: { time: "8 Months", complexity: "Extreme", status: "v1.0.0", architecture: "Event-Driven", loc: "22,000+", endpoints: "30+", collections: "8+" },
+      metrics: { status: "v1.0.0", architecture: "Event-driven assistant" },
       video: "/videos/finalcut-arcai.mp4",
-      overview: "ARC-AI is an AI workspace built around progressive streaming, multi-step tool execution, conversational voice, live vision, and retrieval-based memory — with a provider-agnostic model router.",
-      problem: "Standard LLM wrappers lose context quickly and cannot execute background tasks. They lack the architecture to isolate different engineering workflows, leading to context contamination and 'stale' memory.",
+      overview: "ARC-AI streams replies, runs tools, and retrieves relevant conversation context. It supports voice input and keeps memory separate between workspaces.",
+      problem: "A new chat should be able to recall relevant details without pulling in unrelated work. A failed tool call should be visible to the user rather than leaving the turn hanging.",
       solution: "Built a provider-agnostic runtime with a capability-aware router across Groq and Gemini. Implemented Pinecone-backed retrieval memory and a WorkspaceRuntimeManager that isolates conversation state, semantic indexing, and tool execution.",
       architectureNodes: [
         { id: "client", label: "React UI", tech: "Voice & Text Input", icon: <Cpu/>, type: "frontend" },
@@ -139,11 +133,11 @@ export const DATA = {
         { id: "tools", label: "Actuation Engine", tech: "Cron, Puppeteer", icon: <Wrench/>, type: "backend" }
       ],
       challenges: [
-        { title: "Context Contamination", desc: "Conversations were bleeding into each other. Implemented strict Workspace IDs, isolating vector namespaces and execution ownership." },
+        { title: "Context Contamination", desc: "I scoped memory and tool execution to the workspace, so a follow-up can use relevant context while other workspaces stay separate." },
         { title: "Multimodal Safety", desc: "Handling image uploads when an API falls back to a non-vision model. Built a capability-aware router that blocks invalid multimodal fallbacks to prevent silent crashes." },
-        { title: "Realtime Interruption", desc: "Handling user interruption during a streaming response. Designed a safe cleanup protocol over Socket.IO to guarantee terminal events." }
+        { title: "Realtime Interruption", desc: "Added a stopped state for interrupted responses and guarded against late results replacing it." }
       ],
-      lessons: "Deeply understood that wrapping an API is easy, but building a reliable, stateful, and deterministic orchestration layer around non-deterministic AI models is exceptionally difficult."
+      lessons: "I learned to keep the model’s answer separate from the application’s record of what actually ran. A tool result or failure is useful evidence, even when the model can’t write a complete answer."
     }
   ],
   latestBuild: {

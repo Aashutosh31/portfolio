@@ -68,7 +68,7 @@ export function Hero() {
   return (
     <section className="shell intro">
       <div>
-        <Badge>Available for work</Badge>
+        <Badge>Open to software internships</Badge>
         <h1 className="mt-5">{name}</h1>
         <p className="display role">{role}</p>
         <p className="mt-5 max-w-[54ch] md:text-lg">{subhead}</p>

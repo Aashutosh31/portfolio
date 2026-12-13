@@ -142,7 +142,7 @@ function Navbar({ route, setRoute, onCmd }) {
             <kbd className="hidden sm:block">⌘ K</kbd>
           </button>
           <Button variant="secondary" size="sm" onClick={() => go("contact")}>
-            Hire me <ArrowUpRight size={16} />
+            Get in touch <ArrowUpRight size={16} />
           </Button>
         </div>
       </div>

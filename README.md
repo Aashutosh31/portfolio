@@ -55,27 +55,9 @@ Uptime:    2+ years shipping code
 
 ## `// 01` &nbsp; overview
 
-I'm a second-year Computer Science student who ships production software instead of
-waiting for a diploma to call myself an engineer. Every project linked from this
-portfolio is live, handling real traffic, and built to survive more than a single demo —
-not a Figma mockup, not a tutorial clone.
+I’m a third-year computer science student. This portfolio documents projects I’ve built, including the design choices I made and what I learned while testing them.
 
-The site itself is built the same way I build everything else — deliberately. The
-terminal hero isn't decoration, it's the shell I open every morning. The command
-palette isn't a gimmick, it's muscle memory from `Ctrl+K` in every tool I actually use.
-Nothing here is set dressing; every choice traces back to how I work.
-
-<br/>
-
-<div align="center">
-
-|  Projects shipped (Major) |  Lines of code  |  API endpoints  |  Uptime  |
-|:---:|:---:|:---:|:---:|
-|  **2**  |  **37k+**  |  **75+**  |  **99.2%**  |
-
-</div>
-
-<br/>
+Use the project case studies to explore WebChat and ARC-AI, or press `Ctrl+K` to jump to a project or section.
 
 ## `// 02` &nbsp; signature features
 
@@ -83,8 +65,8 @@ Nothing here is set dressing; every choice traces back to how I work.
 <tr>
 <td width="50%" valign="top">
 
-**⌘ Live terminal hero**
-A typewriter-rendered `whoami`, `ls`, `cat mission.txt` sequence with realistic keystroke timing and a blinking cursor — because a static hero image doesn't say "developer," a live shell does.
+**Project case studies**
+WebChat and ARC-AI have walkthroughs of their architecture and implementation decisions.
 
 **◆ Dual accent identity**
 Blue (`#7aa2f7`) marks distributed-systems work, violet (`#bb9af7`) marks AI/agent work — every card, metric, and case study inherits its project's color, so the two disciplines read as distinct at a glance.
@@ -95,8 +77,8 @@ Full keyboard-driven navigation with live fuzzy search across every project, sec
 </td>
 <td width="50%" valign="top">
 
-**▲ Animated metrics**
-LOC, endpoint counts, and uptime tick upward on scroll — pulled from the same numbers backing the projects below, not placeholder stats.
+**Project demos and source**
+Case studies link to the available demos and public code or documentation.
 
 **◈ Scroll-triggered everything**
 Every reveal, progress bar, and timeline entry is choreographed with `framer-motion` on a single orchestrated pass, not scattered animation for its own sake.

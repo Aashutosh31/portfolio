@@ -12,8 +12,8 @@ export function Contact({ standalone = false }) {
         Let’s build something.
       </Heading>
       <p className="max-w-lg">
-        Open to new opportunities, collaborations, and interesting engineering
-        problems. My inbox is always open.
+        I’m open to software engineering internships and open-source
+        collaborations. If you’d like to talk about a project, email me.
       </p>
       <a
         href={"mailto:" + socials.email}
