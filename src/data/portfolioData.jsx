@@ -25,10 +25,8 @@ export const DATA = {
     }
   },
   currently: {
-    building: ["WebChat (Real-Time Platform)", "ARC-AI (Agent Runtime)", "Bulk Delete for ChatGPT (Extension)"],
-    learning: ["System Design", "DSA in C++", "Python", "Technical Communication"],
-    exploring: ["Autonomous AI Agents", "Browser Extensions", "Local-First Apps"],
-    focus: "Real-time systems, AI agents, and privacy-first product engineering."
+    learning: ["System design", "Data structures and algorithms in C++", "Python", "Technical communication"],
+    exploring: ["Autonomous AI agents", "Browser extensions", "Local-first apps"]
   },
   principles: [
     { title: "Build first, optimize later", icon: <Zap className="w-5 h-5"/>, desc: "Momentum is critical. Ship the core functionality, profile the bottlenecks, then optimize."},
@@ -37,28 +35,16 @@ export const DATA = {
     { title: "Keep systems maintainable", icon: <Wrench className="w-5 h-5"/>, desc: "Write code for the next engineer. Clear boundaries, modularity, and comprehensive documentation." }
   ],
   insights: [
-    { title: "Shipping a Tool With No Backend", date: "Engineering Log", readTime: "Privacy", desc: "Bulk Delete for ChatGPT runs entirely in the browser — no account, no telemetry, no server. Every feature had to earn its place inside that constraint.", tag: "PRIVACY", href: "https://github.com/Aashutosh31/bulk-delete-for-chatgpt" },
-    { title: "What Redis Taught Me About Scaling", date: "Engineering Log", readTime: "Architecture", desc: "Moving from local state to a distributed Redis pub/sub model was the key to making WebChat horizontally scalable. It fundamentally changed how I view stateless architecture.", tag: "ARCH", href: "https://dev.to/aashutosh_bairagi_31" },
-    { title: "The Nightmare of State Synchronization", date: "Engineering Log", readTime: "Frontend", desc: "Phantom messages and UI desyncs are the hardest part of real-time apps. I solved this by strictly chaining MongoDB writes before acknowledging Socket.IO emits.", tag: "FRONTEND", href: "https://dev.to/aashutosh_bairagi_31" },
-    { title: "Taming the AI Context Window", date: "Engineering Log", readTime: "AI Systems", desc: "Naive LLM wrappers fail at scale. Building ARC-AI required a dedicated retrieval pipeline with Pinecone to separate working context from long-term memory.", tag: "AI", href: "https://dev.to/aashutosh_bairagi_31" }
+    { title: "When to acknowledge a message", readTime: "WebChat", desc: "I wait for MongoDB to save each message before Socket.IO acknowledges it. That adds a database write to the wait, but a failed write won’t leave the sender thinking the message went through.", href: "https://dev.to/aashutosh_bairagi_31" },
+    { title: "Sharing events across servers", readTime: "WebChat", desc: "Two people in the same chat can connect to different servers. Redis Pub/Sub relays events between those servers while MongoDB keeps the message history.", href: "https://dev.to/aashutosh_bairagi_31" },
+    { title: "Bulk deletion without telemetry", readTime: "Bulk Delete for ChatGPT", desc: "Conversation selection and deletion run in the browser. The extension needs no separate account or backend and collects no telemetry.", href: "https://github.com/Aashutosh31/bulk-delete-for-chatgpt" },
+    { title: "Keeping the context window small", readTime: "ARC-AI", desc: "I use Pinecone to retrieve relevant passages from long-term memory so the model can work with a smaller set of context on each turn.", href: "https://dev.to/aashutosh_bairagi_31" }
   ],
   roadmap: [
-    { topic: "System Design", target: "Advanced", current: "Intermediate", progress: 55, reason: "To get better at choosing trade-offs around latency, storage, and failure recovery." },
-    { topic: "Docker & CI/CD", target: "Proficient", current: "Beginner", progress: 20, reason: "To standardize deployment pipelines and containerize distributed services." },
-    { topic: "Cybersecurity", target: "Intermediate", current: "Beginner", progress: 15, reason: "To build robust applications that protect user data from Day 1." },
-    { topic: "Git and GitHub", target: "Advanced", current: "Intermediate", progress: 60, reason: "To manage version control and collaborate effectively with other developers." }
-  ],
-  buildingInPublic: [
-    { date: "Nov 2026", title: "Bulk Delete for ChatGPT v1.0.0", type: "Release", desc: "Shipped a privacy-first browser extension that selects and permanently deletes ChatGPT conversations in bulk. No telemetry, no servers, MIT licensed.", color: "blue" },
-    { date: "Nov 2026", title: "XERJ Corpus Hub contributor", type: "Recognition", desc: "Listed as a contributor on the XERJ Corpus Hub.", color: "blue" },
-    { date: "Oct 2026", title: "Receipts v1.0.0", type: "Release", desc: "Released a local-first Flutter accountability app with Drift storage, Supabase sync, and timezone-aware reminders.", color: "blue" },
-    { date: "Sep 2026", title: "SIH Intelligence", type: "Release", desc: "Shipped a Smart India Hackathon problem-statement analyzer that combines Gemini extraction with deterministic scoring and task allocation.", color: "blue" },
-    { date: "Jul 2026", title: "AttendTrack", type: "Release", desc: "Built a role-based attendance platform with separate admin, HOD, faculty, coordinator, and student dashboards, plus face-recognition check-in.", color: "blue" },
-    { date: "July 2026", title: "ARC-AI v1.0.0 Release", type: "Release", desc: "Released the first stable version of ARC-AI with multi-workspace isolation, RAG memory, and live web research capabilities.", color: "blue" },
-    { date: "May 2026", title: "Launched ARC-AI v0.13.0", type: "Release", desc: "Successfully shipped true multi-workspace isolated environments. Complete rewrite of the runtime layer.", color: "blue" },
-    { date: "Apr 2026", title: "WebChat Redis Migration", type: "Architecture", desc: "Moved shared presence tracking and Socket.IO coordination to Redis.", color: "violet" },
-    { date: "Jan 2026", title: "LiveKit WebRTC Integration", type: "Feature", desc: "Bypassed standard server routing to implement Discord-style voice rooms in WebChat.", color: "blue" },
-    { date: "Nov 2025", title: "First Pinecone RAG Implementation", type: "Experiment", desc: "Successfully indexed a 50-page PDF and retrieved exact semantic matches using Mistral embeddings.", color: "violet" }
+    { topic: "System design", reason: "Compare how different storage choices affect latency and recovery after a failure." },
+    { topic: "Docker & CI/CD", reason: "Practice multi-stage Docker builds and automate build checks on pull requests." },
+    { topic: "Application security", reason: "Trace how user data moves through an app and check where access controls belong." },
+    { topic: "Git and GitHub", reason: "Practice reviewing pull requests and resolving conflicts on shared branches." }
   ],
   skills: {
     frontend: ["React", "TypeScript", "JavaScript (ES6+)", "Vite", "Tailwind CSS", "Framer Motion", "Zustand", "Flutter"],
@@ -67,21 +53,16 @@ export const DATA = {
     tools: ["Git & GitHub", "Linux (Arch)", "Docker", "Nginx", "Postman", "Vercel", "Render", "Capacitor", "TensorFlow.js"]
   },
   timeline: [
-    { year: "2026", title: "Shipped Bulk Delete for ChatGPT", desc: "Released an open-source, privacy-first browser extension that deletes ChatGPT conversations in bulk — no telemetry, no servers." },
-    { year: "2026", title: "Contributed to XERJ Corpus Hub", desc: "Listed as a contributor on the XERJ Corpus Hub." },
-    { year: "2026", title: "Built SIH Intelligence & Sahaay", desc: "Built a hackathon problem-statement analyzer and a voice-first, multilingual triage prototype for Smart India Hackathon." },
-    { year: "2026", title: "Shipped Receipts & AttendTrack", desc: "Released a local-first Flutter accountability app and a role-based attendance platform with face-recognition check-in." },
-    { year: "2026", title: "Built WebChat", desc: "Built web and Android messaging, with Redis for event delivery and MongoDB for message storage." },
-    { year: "2026", title: "ARC-AI v1.0.0 Release", desc: "Planned and executed the roadmap for ARC-AI, including multi-workspace isolation, RAG memory, and live web research capabilities." },
-    { year: "2026", title: "Launched ARC-AI v0.13.0", desc: "Evolved a chatbot into a multi-workspace autonomous runtime environment with Pinecone RAG memory." },
-    { year: "2025", title: "Explored real-time backends", desc: "Explored advanced patterns for handling real-time data synchronization and backend service orchestration." },
-    { year: "2025", title: "Learned Socket.IO and WebSockets", desc: "Understood the fundamentals of real-time communication and implemented WebSocket solutions." },
-    { year: "2025", title: "Deployed First Full-Stack App", desc: "Successfully deployed a full-stack application, integrating frontend and backend technologies." },
-    { year: "2025", title: "Started Learning Full-Stack Development", desc: "Begun exploring the integration of frontend and backend technologies." },
-    { year: "2024", title: "Learned Git and GitHub", desc: "Started using version control and pull requests to track changes." },
-    { year: "2024", title: "Built First Personal Website", desc: "Created a simple portfolio site using HTML, CSS, and JavaScript to showcase projects." },
-    { year: "2024", title: "Learned HTML, CSS and JavaScript", desc: "Built foundational knowledge of web development technologies." },
-    { year: "2024", title: "Started Programming", desc: "Wrote my first lines of C++, learned algorithms, and discovered a passion for software." }
+    { year: "2026", date: "Nov", title: "Bulk Delete for ChatGPT v1.0.0", desc: "Released the privacy-first browser extension under the MIT license." },
+    { year: "2026", date: "Nov", title: "XERJ Corpus Hub", desc: "Listed as a contributor to XERJ Corpus Hub." },
+    { year: "2026", date: "Oct", title: "Receipts v1.0.0", desc: "Shipped a local-first Flutter app with Drift storage, Supabase sync and timezone-aware reminders." },
+    { year: "2026", date: "Sep", title: "SIH Intelligence", desc: "Combined Gemini extraction with deterministic scoring and task allocation for Smart India Hackathon. My other hackathon project, Sahaay, explored multilingual voice triage." },
+    { year: "2026", date: "Jul", title: "AttendTrack", desc: "Built role-specific attendance dashboards and face-recognition check-in." },
+    { year: "2026", date: "May–Jul", title: "ARC-AI v0.13.0 to v1.0.0", desc: "Rewrote the runtime to isolate workspaces in May. The first stable release in July included retrieval-based memory and live web research." },
+    { year: "2026", date: "Jan–Apr", title: "WebChat voice rooms and event delivery", desc: "Added LiveKit WebRTC voice rooms in January. In April, I moved presence tracking and Socket.IO coordination to Redis for web and Android messaging." },
+    { year: "2025", date: "Nov", title: "First retrieval experiment", desc: "Indexed a 50-page PDF in Pinecone and used Mistral embeddings to find relevant passages." },
+    { year: "2025", title: "First full-stack deployment", desc: "Connected a frontend to a backend and deployed them together. I also learned WebSockets and Socket.IO and explored how backend services synchronize live data." },
+    { year: "2024", title: "First programs and personal website", desc: "Started with C++ and algorithms, built a portfolio in HTML, CSS and JavaScript, and learned to track changes with Git and GitHub pull requests." }
   ],
   projects: [
     {

@@ -1,19 +1,17 @@
 import { ArrowUpRight } from "lucide-react";
 import { DATA } from "../../data/portfolioData";
-import { Badge } from "../ui/Badge";
 import { Section } from "../ui/Section";
 const { socials, name } = DATA.personal;
 export function Contact({ standalone = false }) {
   const Heading = standalone ? "h1" : "h2";
   return (
     <Section id="contact">
-      <Badge>Open to opportunities</Badge>
-      <Heading className="mt-5 mb-4 text-4xl md:text-6xl">
-        Let’s build something.
+      <Heading className="mb-4 text-4xl md:text-5xl">
+        Get in touch
       </Heading>
       <p className="max-w-lg">
-        I’m open to software engineering internships and open-source
-        collaborations. If you’d like to talk about a project, email me.
+        I’m open to software engineering internships, backend and full-stack
+        roles, and open-source collaborations.
       </p>
       <a
         href={"mailto:" + socials.email}
