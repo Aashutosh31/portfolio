@@ -162,6 +162,15 @@ function CommandPalette({ open, onClose, setRoute }) {
     return () => dialog.close();
   }, [open]);
 
+  const jumpTo = (id) => {
+    setRoute("home");
+    requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView();
+    });
+  };
+
   const allItems = [
     {
       group: "Navigation",
@@ -186,76 +195,37 @@ function CommandPalette({ open, onClose, setRoute }) {
     },
     {
       group: "Projects",
-      items: DATA.projects.map((p) => ({
-        label: p.title,
-        sub: p.metrics.status,
-        icon: <Layers className="w-4 h-4" />,
-        action: () => {
-          setRoute(p.id);
-          window.scrollTo({ top: 0, behavior: "instant" });
-        },
-      })),
+      items: [
+        ...DATA.projects.map((project) => ({
+          label: project.title,
+          icon: <Layers className="w-4 h-4" />,
+          action: () => {
+            setRoute(project.id);
+            window.scrollTo({ top: 0, behavior: "instant" });
+          },
+        })),
+        ...[...DATA.selectedTools, ...DATA.otherProjects].map((project) => ({
+          label: project.title,
+          icon: <Layers className="w-4 h-4" />,
+          action: () => jumpTo(project.id),
+        })),
+      ],
     },
     {
       group: "Sections",
       items: [
-        {
-          label: "Tech Stack",
-          icon: <Terminal className="w-4 h-4" />,
-          action: () => {
-            setRoute("home");
-            setTimeout(
-              () =>
-                document
-                  .getElementById("skills")
-                  ?.scrollIntoView({ behavior: "auto" }),
-              100,
-            );
-          },
-        },
-        {
-          label: "Engineering Journey",
-          icon: <Terminal className="w-4 h-4" />,
-          action: () => {
-            setRoute("home");
-            setTimeout(
-              () =>
-                document
-                  .getElementById("journey")
-                  ?.scrollIntoView({ behavior: "auto" }),
-              100,
-            );
-          },
-        },
-        {
-          label: "More Builds",
-          icon: <Layers className="w-4 h-4" />,
-          action: () => {
-            setRoute("home");
-            setTimeout(
-              () =>
-                document
-                  .getElementById("more-builds")
-                  ?.scrollIntoView({ behavior: "auto" }),
-              100,
-            );
-          },
-        },
-        {
-          label: "Recognition",
-          icon: <Activity className="w-4 h-4" />,
-          action: () => {
-            setRoute("home");
-            setTimeout(
-              () =>
-                document
-                  .getElementById("recognition")
-                  ?.scrollIntoView({ behavior: "auto" }),
-              100,
-            );
-          },
-        },
-      ],
+        ["projects", "Selected work"],
+        ["more-builds", "Additional work"],
+        ["desktop-tools", "Linux desktop tools"],
+        ["insights", "Engineering notes"],
+        ["skills", "Tech stack"],
+        ["journey", "Engineering journey"],
+        ["recognition", "Recognition"],
+      ].map(([id, label]) => ({
+        label,
+        icon: <Terminal className="w-4 h-4" />,
+        action: () => jumpTo(id),
+      })),
     },
   ];
 
@@ -264,15 +234,16 @@ function CommandPalette({ open, onClose, setRoute }) {
         .map((g) => ({
           ...g,
           items: g.items.filter((i) =>
-            i.label.toLowerCase().includes(query.toLowerCase()),
+            i.label.toLowerCase().includes(query.trim().toLowerCase()),
           ),
         }))
         .filter((g) => g.items.length > 0)
     : allItems;
 
   const handleItemClick = (action) => {
-    action();
+    inputRef.current.closest("dialog").close();
     onClose();
+    action();
   };
 
   if (!open) return null;
@@ -312,7 +283,13 @@ function CommandPalette({ open, onClose, setRoute }) {
             placeholder="Search portfolio..."
             aria-label="Search portfolio"
             className="min-w-0 flex-1 bg-transparent text-white text-sm outline-none placeholder:text-[#babeb9] font-mono-custom"
-            onKeyDown={(e) => e.key === "Escape" && onClose()}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return;
+              if (e.key === "Escape") onClose();
+              if (e.key === "Enter" && filtered[0]?.items.length) {
+                handleItemClick(filtered[0].items[0].action);
+              }
+            }}
           />
           <button
             aria-label="Close search"
@@ -334,17 +311,12 @@ function CommandPalette({ open, onClose, setRoute }) {
                 <button
                   key={item.label}
                   onClick={() => handleItemClick(item.action)}
-                  className="w-full text-left px-3 py-2.5 rounded-lg text-[#babeb9] hover:bg-[#646964]/25 hover:text-white transition-all duration-150 flex items-center gap-3 group"
+                  className="w-full text-left px-3 py-2.5 rounded-lg text-[#babeb9] focus-visible:bg-[#646964]/25 hover:bg-[#646964]/25 hover:text-white transition-all duration-150 flex items-center gap-3 group"
                 >
                   <span className="text-[#babeb9] group-hover:text-[#babeb9] transition-colors">
                     {item.icon}
                   </span>
                   <span className="flex-1 text-sm">{item.label}</span>
-                  {item.sub && (
-                    <span className="text-[10px] font-mono-custom px-2 py-0.5 rounded-full border opacity-0 group-hover:opacity-100 transition-opacity">
-                      {item.sub}
-                    </span>
-                  )}
                   <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-50 transition-opacity" />
                 </button>
               ))}

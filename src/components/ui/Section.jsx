@@ -1,5 +1,5 @@
 export const Section = ({ id, className = "", children }) => (
-  <section id={id} className={`shell band ${className}`}>
+  <section id={id} tabIndex={id ? -1 : undefined} className={`shell band ${className}`}>
     {children}
   </section>
 );

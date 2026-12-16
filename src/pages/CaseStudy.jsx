@@ -7,11 +7,11 @@ export function CaseStudy({ project, setRoute }) {
   const { title, metrics, links } = project;
   function back() {
     setRoute("home");
-    requestAnimationFrame(() =>
-      document
-        .getElementById("projects")
-        ?.scrollIntoView({ behavior: "instant" }),
-    );
+    requestAnimationFrame(() => {
+      const work = document.getElementById("projects");
+      work?.focus({ preventScroll: true });
+      work?.scrollIntoView({ behavior: "instant" });
+    });
   }
   return (
     <main className="case-study">
@@ -25,13 +25,13 @@ export function CaseStudy({ project, setRoute }) {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-5 mt-3">
             <h1>{title}</h1>
-            <div className="flex gap-3">
-              <Button href={links.demo}>
+            <div className="flex flex-wrap gap-3">
+              <Button size="sm" href={links.demo}>
                 Live demo <ArrowUpRight size={16} />
               </Button>
-              <Button variant="secondary" href={links.github}>
+              <Button size="sm" variant="secondary" href={links.github}>
                 <Github size={16} />
-                Source
+                {project.repoLabel}
               </Button>
             </div>
           </div>

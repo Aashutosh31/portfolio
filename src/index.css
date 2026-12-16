@@ -180,18 +180,51 @@ nav a[aria-current] {
   font-weight: 500;
   margin-top: 0.5rem;
 }
+section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+section[tabindex="-1"]:focus-visible h2 {
+  text-decoration: underline var(--accent) 2px;
+  text-underline-offset: 0.22em;
+}
+.featured > article {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+}
+@media (min-width: 768px) {
+  .featured {
+    row-gap: 0;
+  }
+  .featured > article {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+@media (max-width: 767px) {
+  #projects .featured {
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 430px), (min-width: 768px) and (max-width: 899px) {
+  .project-actions .link svg {
+    display: none;
+  }
+  .project-actions .link {
+    font-size: 0.875rem;
+  }
+}
 .preview {
+  margin-top: 1rem;
+  width: 100%;
   display: block;
   overflow: hidden;
-  border-radius: 9px;
-  padding: 6% 6% 0;
-  background: #8bb2ad;
-  aspect-ratio: 1.74;
+  border-radius: 5px;
 }
 .preview img {
   width: 100%;
-  border-radius: 5px;
-  box-shadow: 0 10px 28px #10111044;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   transition: transform 0.22s;
 }
 @keyframes reveal-work {

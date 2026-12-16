@@ -1,44 +1,23 @@
 import { ArrowUpRight } from "lucide-react";
 import { DATA } from "../../data/portfolioData";
 import { Section, SectionTitle } from "../ui/Section";
+import { ProjectLinks } from "./ProjectLinks";
 
 export const MoreBuilds = () => (
-  <Section id="more-builds">
-    <SectionTitle title="More builds" />
-    {[DATA.latestBuild, ...DATA.otherProjects].map((p) => (
-      <article className="row" key={p.id}>
+  <Section id="more-builds" className="!py-9">
+    <SectionTitle title="Additional work" />
+    {DATA.otherProjects.map((project) => (
+      <article className="row !pt-4" key={project.id} id={project.id} tabIndex={-1}>
         <div>
-          <h3>{p.title}</h3>
-          <p className="meta">
-            {p.category || "New release"}
-            {p.status && " · " + p.status}
-          </p>
+          <h3>{project.title}</h3>
+          <p className="meta">{project.category}</p>
         </div>
-        <div className="grid lg:grid-cols-[1fr_10rem] gap-3">
+        <div className="grid lg:grid-cols-[1fr_9rem] gap-x-4">
           <div>
-            <p>{p.shortDesc}</p>
-            <p className="meta mt-2">{[...p.tags, p.meta].join(" · ")}</p>
+            <p>{project.shortDesc}</p>
+            <p className="meta mt-1">{project.tags.join(" · ")}</p>
           </div>
-          <div className="flex lg:flex-col lg:items-end gap-x-5 flex-wrap">
-            {Object.entries(p.links).map(([key, url]) => (
-              <a
-                key={key}
-                className="link"
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {
-                  {
-                    amo: "Install on Firefox",
-                    demo: "Visit",
-                    github: "View source",
-                  }[key]
-                }{" "}
-                <ArrowUpRight />
-              </a>
-            ))}
-          </div>
+          <ProjectLinks project={project} className="lg:flex-col lg:items-end" />
         </div>
       </article>
     ))}
@@ -78,29 +57,43 @@ export function DesktopTools() {
   );
 }
 
+function RecognitionEntry({ item }) {
+  const content = (
+    <>
+      <div className="meta mb-2">
+        {item.label} · {item.meta}
+      </div>
+      <h3>
+        {item.title} {item.href && <ArrowUpRight className="inline" size={18} />}
+      </h3>
+      <p>{item.desc}</p>
+      {item.badge && (
+        <img
+          onError={(e) => (e.currentTarget.hidden = true)}
+          loading="lazy"
+          className="mt-3 max-h-12"
+          src={item.badge}
+          alt="XERJ contributor badge"
+        />
+      )}
+    </>
+  );
+
+  return item.href ? (
+    <a href={item.href} target="_blank" rel="noreferrer">
+      {content}
+    </a>
+  ) : (
+    <article>{content}</article>
+  );
+}
+
 export const Recognition = () => (
   <Section id="recognition">
     <SectionTitle title="Recognition & communities" />
-    <div className="pair">
+    <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-3">
       {DATA.recognition.map((item) => (
-        <a key={item.id} href={item.href} target="_blank" rel="noreferrer">
-          <div className="meta mb-2">
-            {item.label} · {item.meta}
-          </div>
-          <h3>
-            {item.title} <ArrowUpRight className="inline" size={18} />
-          </h3>
-          <p>{item.desc}</p>
-          {item.badge && (
-            <img
-              onError={(e) => (e.currentTarget.hidden = true)}
-              loading="lazy"
-              className="mt-3 max-h-12"
-              src={item.badge}
-              alt="XERJ contributor badge"
-            />
-          )}
-        </a>
+        <RecognitionEntry key={item.id} item={item} />
       ))}
     </div>
   </Section>
