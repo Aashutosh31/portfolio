@@ -15,6 +15,7 @@ import {
 import { Home } from "./pages/Home";
 import { CaseStudy } from "./pages/CaseStudy";
 import { ContactPage } from "./pages/Contact";
+import { Resume } from "./pages/Resume";
 import { DATA } from "./data/portfolioData";
 
 // ── Navbar ─────────────────────────────────────────────────────
@@ -127,9 +128,19 @@ function Navbar({ route, setRoute, onCmd }) {
                 )}
               </a>
             ))}
+            <a href="/resume">Resume</a>
           </div>
         )}
-        <div className="flex items-center gap-3 ml-auto lg:ml-0">
+        <div className="flex items-center gap-2 sm:gap-3 ml-auto lg:ml-0">
+          {route !== "home" && (
+            <a
+              href="/resume"
+              aria-current={route === "resume" ? "page" : undefined}
+              className="max-sm:px-2"
+            >
+              Resume
+            </a>
+          )}
           <button
             aria-label="Search portfolio"
             onClick={() => {
@@ -141,7 +152,12 @@ function Navbar({ route, setRoute, onCmd }) {
             <Search size={17} />
             <kbd className="hidden sm:block">⌘ K</kbd>
           </button>
-          <Button variant="secondary" size="sm" onClick={() => go("contact")}>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="shrink-0 whitespace-nowrap max-sm:px-3"
+            onClick={() => go("contact")}
+          >
             Get in touch <ArrowUpRight size={16} />
           </Button>
         </div>
@@ -350,11 +366,24 @@ function CommandPalette({ open, onClose, setRoute }) {
 }
 
 // ── App ────────────────────────────────────────────────────────
+function routeFromLocation() {
+  if (window.location.pathname.replace(/\/$/, "") === "/resume") return "resume";
+  return window.history.state?.portfolioRoute ?? "home";
+}
+
 export default function App() {
-  const [route, setRoute] = useState("home");
+  const [route, setCurrentRoute] = useState(routeFromLocation);
   const [cmdOpen, setCmdOpen] = useState(false);
 
+  function setRoute(page) {
+    if (route === "resume") {
+      window.history.pushState({ portfolioRoute: page }, "", "/");
+    }
+    setCurrentRoute(page);
+  }
+
   useEffect(() => {
+    const handlePopState = () => setCurrentRoute(routeFromLocation());
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
@@ -363,11 +392,16 @@ export default function App() {
       if (e.key === "Escape") setCmdOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("popstate", handlePopState);
+    };
   }, []);
 
   const renderRoute = () => {
     if (route === "home") return <Home setRoute={setRoute} />;
+    if (route === "resume") return <Resume />;
     if (route === "contact")
       return <ContactPage key="contact" setRoute={setRoute} />;
     const project = DATA.projects.find((p) => p.id === route);

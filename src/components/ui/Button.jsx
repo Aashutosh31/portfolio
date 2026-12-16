@@ -2,6 +2,8 @@ export const Button = ({
   children,
   variant = "primary",
   href,
+  download,
+  target = href?.startsWith("http") ? "_blank" : undefined,
   onClick,
   className = "",
   size = "md",
@@ -16,8 +18,9 @@ export const Button = ({
     <Component
       href={href}
       onClick={onClick}
-      target={href?.startsWith("http") ? "_blank" : undefined}
-      rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+      download={download}
+      target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
       className={base}
     >
       {children}

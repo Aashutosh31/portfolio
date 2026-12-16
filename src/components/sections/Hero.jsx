@@ -76,8 +76,8 @@ export function Hero() {
           <Button href="#projects">
             View work <ArrowDown size={16} />
           </Button>
-          <Button href="#contact" variant="secondary">
-            Contact me <ArrowUpRight size={16} />
+          <Button href="/resume" variant="secondary">
+            Resume <ArrowUpRight size={16} />
           </Button>
           <div className="flex items-center sm:ml-3 text-[var(--muted)]">
             {[
